@@ -2,6 +2,18 @@
 
 Market research and a 24-month plan for moving from AI Engineer / Forward Deployed Engineer work in Tokyo into a high-paying engineering role in India. Research date: 27 November 2026.
 
+## 👉 Daily use: [START HERE - My 6-Month Plan.md](START%20HERE%20-%20My%206-Month%20Plan.md)
+
+One simple file covering 18 Jan → 4 Jul 2027, week by week with checkboxes: DSA problems, AI/agentic concepts, LLD, HLD, the project and interview prep. Everything below is background research.
+
+## New (21 Dec 2026): interview-first 6-month plan
+
+- **[reports/Interview-first 6-month lock-in plan (Jan-Jun 2027).md](reports/Interview-first%206-month%20lock-in%20plan%20(Jan-Jun%202027).md)**: week-by-week prep for Jan–Jun 2027 with applications from Mar 2027. It assumes ~2 YOE and replaces sections 15–17 of the Nov report for this period.
+- **[research_notes/Interview-first 6-month plan/](research_notes/Interview-first%206-month%20plan/)** holds the evidence:
+  - Live JD analysis: 368 LinkedIn JDs + 119 ATS postings + Indeed/Naukri, with reachable roles hand-verified.
+  - Interview dossiers: Big Tech/MNC, Indian product companies, AI startups/GenAI/FDE.
+  - DSA/LLD/HLD question banks.
+
 ## Where to start
 
 - **[Career Strategy Report/INDEX.md](Career%20Strategy%20Report/INDEX.md)**: the report split into 17 sections, one folder each (01 Executive Summary to 17 Final Action Plan).
