@@ -45,7 +45,7 @@ Labels: **[V]** = a source says it; **[E]** = estimate or judgement.
 | Sections 15–17 (roadmap, interview strategy, action plan) | 24-month plan | **Replaced for Jan–Jun 2027** by §6–§9 below. The Nov sections stay valid as background and for the fallback path after Jun 2027 |
 | Section 13 (stack) | Python-first production LLM stack | **Still valid.** Reordered by interview weight in §3. Two additions: AI-assisted development fluency and evals as an *interview* topic |
 | Portfolio P1–P3 (+P4) | Three 6–10-week projects | **Build 1** (P1, eval-first RAG) + **Build 2** (P2 + P3 merged: governed agent + LLM gateway). P4 dropped unless a target needs voice or inference |
-| `LEARNING_RESOURCES.md` | Video list by topic | **Still the video index.** §6 tells you which row to use in which week |
+| `LEARNING_RESOURCES.md` | Video list by topic | **Deleted (22 Dec 2026).** START HERE now lists the concepts to search and read for each topic instead of videos |
 | Target list (Section 14) | 39 employers by 2027–28 wave | Re-cut in §4 by **hand-verified 2027 reachability** and **interview archetype** |
 
 ---
@@ -181,7 +181,7 @@ Every component is chosen because a reported interview question asks about it.
 
 **Week-by-week detail**
 
-"LR" = the matching row in `LEARNING_RESOURCES.md`. DSA problem numbers come from the Top-100 table in `question_banks_dsa_lld_hld.md` §2.
+"LR" = a row of the old video list `LEARNING_RESOURCES.md`, now deleted; START HERE lists the concepts to read instead. DSA problem numbers come from the Top-100 table in `question_banks_dsa_lld_hld.md` §2.
 
 | Wk | Dates | DSA pattern (≈12–15 problems/wk in P1–P2) | AI topic (concept → say it out loud in 5 min) | Build / LLD / HLD | Career / milestones |
 |---|---|---|---|---|---|

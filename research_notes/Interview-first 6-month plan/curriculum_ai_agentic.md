@@ -1,7 +1,7 @@
 # GenAI and Agentic AI Concept Curriculum (16 weeks, about 4 hours a week)
 
 *Written 21 Dec 2026. For: an AI Engineer with about 2 years of experience, targeting Applied AI Engineer and Forward Deployed Engineer (FDE) roles in India. Study window: Mon 18 Jan to Sun 9 May 2027.*
-*What to study and in what order comes from `interviews_ai_startups_genai.md` (about 50 India interview reports). "R = n" means the topic was asked in n of those reports. Tamil videos come from `LEARNING_RESOURCES.md`.*
+*What to study and in what order comes from `interviews_ai_startups_genai.md` (about 50 India interview reports). "R = n" means the topic was asked in n of those reports. Tamil videos came from `LEARNING_RESOURCES.md`, deleted on 22 Dec 2026: START HERE now lists the concepts to search and read instead of videos.*
 *Every link below was opened and checked on 21 Dec 2026: web pages returned HTTP 200, and YouTube links resolved to the named video. Links that failed or redirected to the wrong page were dropped or replaced.*
 
 ---
@@ -408,5 +408,5 @@ Minutes are a guide. Each week adds up to about 240. ☐ = tick when done. "Say 
 ## 6. Notes on sources and gaps
 - Question frequencies and report IDs are from `interviews_ai_startups_genai.md` §3. Topics it lists as **never asked in India reports** (KV cache, LoRA details, SFT vs DPO, vLLM, prompt injection, judge calibration) are tagged 🔵 or 🟡 here and placed late, but kept, because labs and model companies still ask them.
 - The LangGraph recursion-limit default (10,007 super-steps from version 1.1.4) and the MCP 2026-07-28 changes were read from the official docs on 21 Dec 2026. Older tutorials will show different behaviour.
-- Video durations come from `LEARNING_RESOURCES.md` or the video page where known. "First ~N min" means watch about that long and stop at a natural break; exact chapter timestamps were not checked.
+- Video durations came from `LEARNING_RESOURCES.md` (now deleted) or the video page where known. "First ~N min" means watch about that long and stop at a natural break; exact chapter timestamps were not checked.
 - Prices change often, so token-cost exercises should use the current [Claude pricing page](https://platform.claude.com/docs/en/about-claude/pricing).

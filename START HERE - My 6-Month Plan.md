@@ -114,13 +114,13 @@ So every week you train **6 things**: DSA · AI/agentic concepts · LLD (machine
 
 ## 5. Setup week: 11–17 Jan (before Week 1)
 
-- [ ] Make a Google Sheet with 4 tabs: **DSA tracker**, **Mistake log**, **Stories**, **Applications** (templates in §9)
-- [ ] Install **Anki** (flashcards app). Settings: max 10 new cards/day
-- [ ] Make a free **neetcode.io** account and a **LeetCode** account
-- [ ] Make 3 GitHub repos: `concepts/` (tiny AI demos), `lld/` (machine-coding drills), `rag-project/` (your main project)
-- [ ] Python refresher, 1 h: `collections` (Counter, defaultdict, deque), `heapq`, `bisect`, sorting with `key=`, `@dataclass`, `abc`
-  - Tamil, for concepts only: [DSA in Python, insimpletermz](https://www.youtube.com/watch?v=3M-iZbJW674)
-- [ ] Baseline test: 3 LeetCode mediums you've never seen, 25 min each, no help. Write down your times. (We compare in Week 10.)
+- [x] Make a Google Sheet with 4 tabs: **DSA tracker**, **Mistake log**, **Stories**, **Applications** (templates in §9)
+- [x] Install **Anki** (flashcards app). Settings: max 10 new cards/day
+- [x] Make a free **neetcode.io** account and a **LeetCode** account
+- [x] Make 3 GitHub repos: `concepts/` (tiny AI demos), `lld/` (machine-coding drills), `rag-project/` (your main project)
+- [x] Python refresher, 1 h: `collections` (Counter, defaultdict, deque), `heapq`, `bisect`, sorting with `key=`, `@dataclass`, `abc`
+  - Search + read: Python docs for `collections` (Counter.most_common, defaultdict(list), deque popleft/appendleft) · `heapq` is a min-heap only (push `-x` for a max-heap; `heapq.nlargest`) · `bisect_left` vs `bisect_right` · Python wiki "TimeComplexity" (cost of list / dict / set operations)
+- [x] Baseline test: 3 LeetCode mediums you've never seen, 25 min each, no help. Write down your times. (We compare in Week 10.)
 - [ ] Read your Tokyo job contract: **notice period**, bonus date, any vesting dates
 - [ ] Write 10 story titles from your work (list in §8)
 
@@ -130,7 +130,7 @@ So every week you train **6 things**: DSA · AI/agentic concepts · LLD (machine
 
 Notes on this section:
 - **DSA "Core"** = must do. **"Bonus"** = only if you have time.
-- `LC 1` = LeetCode problem number 1. Search the number on leetcode.com. Stuck? Watch the NeetCode video for that problem on neetcode.io.
+- `LC 1` = LeetCode problem number 1. Search the number on leetcode.com. Stuck after 25 min? Read the top-voted post in the **Solutions** tab (free; the Editorial tab is often Premium), then close it and re-code from memory.
 - † = LeetCode Premium. Solve the free version on neetcode.io instead.
 
 ---
@@ -151,8 +151,19 @@ Notes on this section:
 - *Bonus (only if time):* LC 128 Longest Consecutive Sequence · LC 169 Majority Element · LC 387 First Unique Character
 
 **AI: How LLMs work (tokens, attention, context window)**
-- [ ] Watch: [LLM basics, AI with Thiru (Tamil)](https://www.youtube.com/watch?v=8dGFqjiu7Eo) (28m)
-- [ ] Watch: [3Blue1Brown: Transformers](https://www.youtube.com/watch?v=wjZofJX0v4M) + [Attention](https://www.youtube.com/watch?v=eMlx5fFNoYc)
+- [ ] Learn: how an LLM turns text into the next token
+  - Tokenization: BPE (byte-pair encoding), token ids, why Tamil and Japanese text needs more tokens than English
+  - Embeddings: token id → vector · positional encoding (sinusoidal vs RoPE)
+  - Decoder-only transformer: a stack of blocks = self-attention + feed-forward (MLP) + residual connections + layer norm
+  - Next-token prediction: logits → softmax → sampling, one token at a time (autoregressive)
+  - Encoder (BERT, understanding) vs decoder (GPT, generation) vs encoder-decoder (T5)
+  - Pre-training vs instruction tuning (SFT) vs RLHF, one line each
+- [ ] Learn: self-attention, step by step
+  - Query, Key, Value: score = Q·Kᵀ / √d_k → softmax → weighted sum of V
+  - Why divide by √d_k · causal mask (a token can't look at future tokens)
+  - Multi-head attention: why several heads instead of one
+  - Attention cost grows with n² (context length): why long prompts are slow and expensive
+  - Context window limits · "lost in the middle" (models use the start and end of a long prompt better than the middle)
 - [ ] Skim: [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) · [Claude: context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 - [ ] Code: count tokens per word in English vs Tamil with `tiktoken`
 - [ ] Code: self-attention in numpy (with a causal mask)
@@ -196,7 +207,8 @@ Notes on this section:
 **LLD: SOLID + the 5 patterns that matter**
 - [ ] Learn: the 5 SOLID rules · **Strategy, Factory, Observer, State, Singleton** (skim Builder, Decorator, Command)
   - Read: [Real Python: SOLID](https://realpython.com/solid-principles-python/) · [refactoring.guru (Python)](https://refactoring.guru/design-patterns/python)
-  - Tamil: [Devaraj LLD playlist](https://www.youtube.com/playlist?list=PLXfjUp_bHCkwyRkEVmH5Z-qiYWjexrC6t) (Java; rewrite in Python)
+  - Understand: Strategy = swap an algorithm · Factory = hide which class gets created · Observer = notify subscribers · State = behaviour changes with the object's state · Singleton = one shared instance (and why it makes testing harder)
+  - Know the difference: Strategy vs State (who chooses the switch: the caller or the object itself)
 - [ ] Practice: write each of the 5 patterns from memory (15–25 lines each). Then improve the Library: a new fine rule = 1 new class (Strategy); notify members when a reserved book returns (Observer)
 
 **Project**
@@ -221,7 +233,13 @@ Notes on this section:
 - *Bonus (only if time):* LC 904 Fruit Into Baskets · LC 76 Minimum Window Substring (hard) · LC 239 Sliding Window Maximum (hard)
 
 **AI: RAG part 1 (pipeline, chunking, embeddings, cosine)**
-- [ ] Watch: [Complete RAG tutorial, AI with Akash (Tamil)](https://www.youtube.com/watch?v=4Qp5D5hcE4A) (first ~60 min)
+- [ ] Learn: the RAG pipeline end to end
+  - Two paths: **ingestion** (load → clean → chunk → embed → store with metadata) and **query** (embed the question → retrieve top-k → build a prompt with sources → generate → cite)
+  - Chunking: fixed size with overlap · recursive character splitting · by headings · semantic chunking · the chunk-size trade-off (too small = no context, too big = noisy)
+  - Embeddings: dense vectors · the same model for documents and questions · dimensions · normalising vectors
+  - Similarity: cosine vs dot product vs Euclidean (cosine = dot product of normalised vectors)
+  - Top-k, and what to do when nothing relevant comes back
+  - Why RAG instead of pasting everything into the prompt: cost, fresh data, citations, context limits
 - [ ] Read: [Pinecone: chunking strategies](https://www.pinecone.io/learn/chunking-strategies/) · [Pinecone: vector similarity](https://www.pinecone.io/learn/vector-similarity/)
 - [ ] Code: PDF loader that outputs `{text, source, page}`
 - [ ] Code: `chunk_fixed()` and `chunk_by_headings()` from scratch
@@ -260,7 +278,11 @@ Notes on this section:
 - [ ] Read: [Pinecone: HNSW](https://www.pinecone.io/learn/series/faiss/hnsw/) (intuition only) · [Pinecone: what is a vector DB](https://www.pinecone.io/learn/vector-database/) · [Claude: citations](https://platform.claude.com/docs/en/build-with-claude/citations)
 - [ ] Code: a `VectorIndex` class with insert / update / delete / search (Amazon asked this as an LLD)
 - [ ] Code: **Mini RAG v1**: index + prompt with citations + JSON answer, tested on 5 questions
-- [ ] Watch: [AI system design, AI with Thiru (Tamil)](https://www.youtube.com/watch?v=VESxA2jPjds) · Read: [Chip Huyen: GenAI platform](https://huyenchip.com/2024/07/25/genai-platform.html) (first half)
+- [ ] Learn: how to answer an AI system design question · Read: [Chip Huyen: GenAI platform](https://huyenchip.com/2024/07/25/genai-platform.html) (first half)
+  - Building blocks of a GenAI app: context construction (RAG) · input/output guardrails · model router / gateway · cache · orchestration · observability
+  - Non-functional asks: latency (time to first token), cost per query, quality metrics, privacy
+  - Ingestion path vs query path, and where evals sit (offline test set + online user feedback)
+  - Usual deep dives: retrieval quality, hallucination, access control (ACL), scaling ingestion
 - [ ] **AI design #1:** "Design a RAG chatbot over 1000 policy PDFs." Draw it on paper, explain for 15 min, record it. *(Template: clarify → metrics → ingestion path + query path → 2 deep dives → evals → cost/scale → risks)*
 - [ ] Say out loud: *How does vector search work? What is HNSW? What do you store in the vector DB? How do you stop the model making things up?*
 
@@ -324,7 +346,12 @@ Notes on this section:
 - *Bonus (only if time):* LC 2 Add Two Numbers · LC 143 Reorder List · LC 138 Copy List with Random Pointer · LC 23 Merge k Sorted Lists (hard)
 
 **AI: Agents part 2 (LangGraph: state, reducers, checkpoints, human approval)**
-- [ ] Watch: [LangGraph Masterclass, AI with Thiru (Tamil)](https://www.youtube.com/watch?v=LNm3CejENH8) (first ~75 min)
+- [ ] Learn: LangGraph core ideas
+  - Graph = **State** (a TypedDict) + **Nodes** (functions that return state updates) + **Edges** (normal and conditional)
+  - Reducers: how a node's update merges into state (overwrite by default; `operator.add` or `add_messages` to append)
+  - `START` / `END`, and conditional edges for loops (plan → act → check → back to plan)
+  - `compile()`, then `invoke` vs `stream` · the recursion limit, and why every loop needs a cap
+  - Checkpointer + `thread_id` = memory across turns · `interrupt()` + `Command(resume=...)` = human approval
 - [ ] Read: [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) (State, Reducers, Nodes, Edges, Recursion limit) · [interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
 - [ ] Code: 3-node graph `plan → act → check` with a step counter, an `operator.add` reducer, `recursion_limit=8`, and a caught `GraphRecursionError`. *(The default limit is now very high, so you must set your own caps.)*
 - [ ] Code: memory with `InMemorySaver` + `thread_id`
@@ -336,7 +363,8 @@ Notes on this section:
 
 **Project**
 - [ ] `rag-project/` v1: deployed (Docker + any cloud), README with an architecture diagram
-- [ ] Read: [FastAPI: async/concurrency](https://fastapi.tiangolo.com/async/) · watch [Docker crash course, Anton Francis Jeejo (Tamil)](https://www.youtube.com/watch?v=Pvk1dken6gk) if Docker is new
+- [ ] Read: [FastAPI: async/concurrency](https://fastapi.tiangolo.com/async/) · learn the Docker basics if Docker is new
+  - Docker: image vs container · Dockerfile (`FROM`, `WORKDIR`, `COPY`, `RUN`, `CMD` vs `ENTRYPOINT`) · layer cache (copy `requirements.txt` first) · `.dockerignore` · ports (`-p 8000:8000`) · env vars · `docker compose` for app + database
 - [ ] Say out loud (asked in ~10 reports): *async vs threads in Python? generators? decorators? FastAPI dependency injection + Pydantic? Docker CMD vs ENTRYPOINT? How do you deploy and roll back?*
 
 **Interview skills**
@@ -377,12 +405,12 @@ Notes on this section:
   - nDCG = DCG ÷ ideal DCG
 - [ ] Say out loud: **"How do you evaluate a RAG system?"** (split retrieval vs generation) · *How did you build your eval set?*
 
-**LLD: Drill 5 ([in-memory KV store](https://workat.tech/machine-coding/practice/design-key-value-store-6gz6cq124k65))**: 90 min, then add a secondary index + a mid-round change
+- [ ] **LLD: Drill 5 ([in-memory KV store](https://workat.tech/machine-coding/practice/design-key-value-store-6gz6cq124k65))**: 90 min, then add a secondary index + a mid-round change
 
 **HLD: basics 1** (Thu + Sun)
 - [ ] Learn: client-server, DNS, HTTP/REST vs gRPC vs WebSockets vs SSE, latency numbers, back-of-envelope maths, load balancers, horizontal scaling, stateless services
   - Read: [ByteByteGo: scale from zero to millions](https://bytebytego.com/courses/system-design-interview/scale-from-zero-to-millions-of-users) · [back-of-envelope](https://bytebytego.com/courses/system-design-interview/back-of-the-envelope-estimation)
-  - Tamil: [Devaraj system design playlist](https://www.youtube.com/playlist?list=PLXfjUp_bHCkxXuSWogGKnDNLk0sSEdxSF)
+  - Know by heart: memory read ~100 ns · SSD random read ~0.1 ms · round trip inside a data centre ~0.5 ms · disk seek ~10 ms · round trip across continents ~150 ms · 1 day ≈ 86,400 s ≈ 10⁵ s, so 1M requests/day ≈ 12 per second
 - [ ] Practice: estimate QPS, storage/year and bandwidth for "3M orders/day, 2 KB each + 5 status updates" in 5 minutes
 
 **SQL/CS (15 min, Sun):** SQL JOINs + GROUP BY/HAVING. Practise 3 problems from [LeetCode SQL 50](https://leetcode.com/studyplan/top-sql-50/)
@@ -411,13 +439,17 @@ Notes on this section:
 
 **AI: Evals part 2 (faithfulness, LLM-as-judge, CI gate)**
 - [ ] Read: [Hamel: LLM-as-a-judge](https://hamel.dev/blog/posts/llm-judge/) · [Eugene Yan: LLM evaluators](https://eugeneyan.com/writing/llm-evaluators) (the biases part)
-- [ ] Watch: [RAGAS, AI with Thiru (Tamil)](https://www.youtube.com/watch?v=MXNJu0_PlJU) (first ~25 min)
+- [ ] Learn: RAG evaluation metrics (the RAGAS names)
+  - Retrieval: **context precision** (are the retrieved chunks relevant and ranked high?) · **context recall** (did we retrieve everything the answer needs?) · recall@k · MRR
+  - Generation: **faithfulness** (is every claim backed by the retrieved context?) · **answer relevancy** (does it actually answer the question?)
+  - How faithfulness is scored: split the answer into claims → check each claim against the context → supported ÷ total
+  - Golden dataset: question + reference answer + source doc · synthetic test sets and their limits
 - [ ] Code: judge prompt `{pass, reason}` on your 20 labelled answers → **agreement % between you and the judge**
 - [ ] Code: a `pytest` gate that fails if recall@5 or faithfulness drops
 - [ ] Say out loud: *Faithfulness vs answer relevance? Judge biases (position, length, self-preference) and fixes? How do you know your judge is right? How do you know a prompt change is safe to ship?*
 - [ ] **Checkpoint mock:** record the top 5 answers back to back: RAG pipeline · project walkthrough · design an agent · evaluate RAG · prevent hallucination
 
-**LLD: Drill 6 (Food ordering)**: order states with legal transitions (State pattern). [Reference](https://github.com/ashishps1/awesome-low-level-design/tree/main/solutions/python/fooddeliveryservice)
+- [ ] **LLD: Drill 6 (Food ordering)**: order states with legal transitions (State pattern). [Reference](https://github.com/ashishps1/awesome-low-level-design/tree/main/solutions/python/fooddeliveryservice)
 
 **HLD: basics 2 + the framework**
 - [ ] Learn: caching (cache-aside, write-through, eviction, CDN), SQL vs NoSQL, indexes, replication, sharding, consistent hashing, CAP
@@ -452,14 +484,19 @@ Notes on this section:
 - *Bonus (only if time):* LC 134 Gas Station · LC 45 Jump Game II · LC 763 Partition Labels
 
 **AI: Advanced retrieval 1 (BM25, hybrid, rerankers)**
-- [ ] Watch: [Hybrid search, Sanjay Kumar (Tamil)](https://www.youtube.com/watch?v=--EIpKnedMc) · [Dave Ebbelaar: hybrid + reranker](https://www.youtube.com/watch?v=XvKiTfd6Xvo)
+- [ ] Learn: hybrid search and reranking
+  - Why vectors miss exact terms (IDs, error codes, names) and keyword search misses synonyms
+  - BM25: term frequency with saturation (k1) · document-length normalisation (b) · IDF (rare words count more)
+  - Hybrid = BM25 + vector search, then fuse the two lists with **reciprocal rank fusion**: score = Σ 1 / (k + rank), k = 60
+  - Bi-encoder (query and doc embedded separately: fast) vs **cross-encoder reranker** (reads query + doc together: slower, more accurate) → retrieve 50, rerank to 5
+  - Measure every step: recall@k before and after reranking
 - [ ] Read: [BM25 formula](https://en.wikipedia.org/wiki/Okapi_BM25) · [Pinecone: rerankers](https://www.pinecone.io/learn/series/rag/rerankers/)
 - [ ] Code: **BM25 from scratch** (check it against `rank_bm25`)
 - [ ] Code: `rrf()` (reciprocal rank fusion, k=60) → Mini RAG v2 = hybrid
 - [ ] Code: cross-encoder reranker → **re-run your metrics for vector vs hybrid vs hybrid+rerank** and save the table (a great interview talking point)
 - [ ] Say out loud: *Why isn't vector search enough? How do you merge scores? Bi-encoder vs cross-encoder? Why not rerank everything?*
 
-**LLD: Drill 7 (BookMyShow)**: seat hold with TTL + a lock per show. [Reference](https://github.com/ashishps1/awesome-low-level-design/tree/main/solutions/python/movieticketbookingsystem)
+- [ ] **LLD: Drill 7 (BookMyShow)**: seat hold with TTL + a lock per show. [Reference](https://github.com/ashishps1/awesome-low-level-design/tree/main/solutions/python/movieticketbookingsystem)
 
 **HLD: Design #1 (URL shortener)**
 - [ ] Learn: unique ID generation (UUID vs counter ranges vs Snowflake), base62
@@ -497,11 +534,12 @@ Notes on this section:
 - [ ] **AI design #2 (45 min + 15 min review):** "Design RAG over a company's internal data with external tools and access control" (asked at Teradata)
 - [ ] Say out loud: *Multimodal RAG with tables and images? Multi-hop questions? The right doc exists but the answer is wrong: debug it.*
 
-**LLD: Drill 8 (Cab booking)**: driver goes AVAILABLE → BUSY atomically. [Reference](https://github.com/ashishps1/awesome-low-level-design/tree/main/solutions/python/ridesharingservice)
+- [ ] **LLD: Drill 8 (Cab booking)**: driver goes AVAILABLE → BUSY atomically. [Reference](https://github.com/ashishps1/awesome-low-level-design/tree/main/solutions/python/ridesharingservice)
 
 **HLD: Design #2 (Distributed rate limiter)**
 - [ ] Learn: token bucket vs sliding window; Redis is single-threaded, so use atomic Lua scripts
-- [ ] Design → compare with [Hello Interview: rate limiter](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter) · watch [Redis deep dive](https://www.youtube.com/watch?v=fmT5nlEkl3U) if time
+- [ ] Design → compare with [Hello Interview: rate limiter](https://www.hellointerview.com/learn/system-design/problem-breakdowns/distributed-rate-limiter)
+  - Redis basics: commands run one at a time (single-threaded) · `INCR` + `EXPIRE` · a Lua script runs atomically · sorted sets (`ZADD`, `ZREMRANGEBYSCORE`, `ZCARD`) for a sliding-window log
 
 **SQL/CS (15 min, Sun):** transactions, ACID, isolation levels (dirty read, phantom read)
 
@@ -540,7 +578,7 @@ Notes on this section:
 - [ ] Code: PII redaction (email, phone, PAN, Aadhaar) with tests
 - [ ] Say out loud: **"How do you prevent hallucination?"** (give 5 layers) · *Indirect prompt injection? How do you stop an agent doing damage? Data can't go to the LLM vendor: what now?*
 
-**LLD: Drill 9 (Digital wallet)**: idempotent transfer, locks taken in sorted order. Read [Stripe: idempotency](https://stripe.com/blog/idempotency)
+- [ ] **LLD: Drill 9 (Digital wallet)**: idempotent transfer, locks taken in sorted order. Read [Stripe: idempotency](https://stripe.com/blog/idempotency)
 
 **HLD: Design #3 (Notification service)**
 - [ ] Learn: message queues, Kafka partitions, consumer groups, at-least-once delivery, DLQ, idempotency keys
@@ -571,14 +609,19 @@ Notes on this section:
 - *Bonus (only if time):* LC 152 Max Product Subarray · LC 5 Longest Palindromic Substring · LC 91 Decode Ways
 
 **AI: Agents part 3 (memory, multi-agent, failure modes)**
-- [ ] Watch: the rest of the [LangGraph Masterclass](https://www.youtube.com/watch?v=LNm3CejENH8) (memory, tools, human approval)
+- [ ] Learn: agent memory and multi-agent patterns
+  - Short-term memory = the thread's message history (checkpointer) · long-term memory = a store shared across threads (user facts, preferences)
+  - Keeping context small: trimming, summarising old messages, retrieval over past chats
+  - Multi-agent patterns: supervisor (router) · handoffs between agents · orchestrator + parallel workers
+  - Tools in LangGraph: binding tools to the model, `ToolNode`, human approval before risky tools
+  - Failure modes: infinite loops, wrong tool, tool errors, context overflow, cost blow-up → caps, timeouts, tracing
 - [ ] Read: [Anthropic: multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) (skim)
 - [ ] Code: a supervisor that routes to a billing agent or a tech agent, with a step cap
 - [ ] Code: a "summarise when messages exceed N" memory node
 - [ ] **AI design #3:** "Design a customer-support agent, and how you'd know it helps" (workflow vs agent, tools, human approval for refunds, memory, escalation, caps, offline + online metrics, A/B test)
 - [ ] Say out loud: *Single vs multi-agent? Short- vs long-term memory? Your agent loops in production: debug it.*
 
-**LLD: Drill 10 (Rate limiter, thread-safe)**: token bucket + sliding window behind a Strategy, a lock per client, an injectable clock
+- [ ] **LLD: Drill 10 (Rate limiter, thread-safe)**: token bucket + sliding window behind a Strategy, a lock per client, an injectable clock
 
 **HLD: Design #4 (BookMyShow / Ticketmaster)**
 - [ ] Learn: distributed locks (TTL), optimistic vs pessimistic locking, virtual waiting room
@@ -609,12 +652,18 @@ Notes on this section:
 
 **AI: MCP (Model Context Protocol)**
 - [ ] Read: [MCP architecture](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture) · [server concepts](https://modelcontextprotocol.io/docs/2026-07-28/learn/server-concepts) · [2026 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) ("major changes" only)
-- [ ] Watch: [MCP tutorial, AI with Akash (Tamil)](https://www.youtube.com/watch?v=2wyaDf04n_I) (first ~40 min, for intuition)
+- [ ] Learn: MCP in plain terms
+  - Why it exists: one standard way to connect any AI app to any tool or data source (instead of N × M custom integrations)
+  - **Host** (the AI app, e.g. Claude Desktop or an IDE) → one **client** per server → **server**
+  - Server features: **tools** (the model calls them: `tools/list`, `tools/call`) · **resources** (read-only data with a URI) · **prompts** (templates the user picks) · client side: **elicitation** (the server asks the user for input)
+  - Transports: stdio (the host runs the server as a local process) vs Streamable HTTP (remote; HTTP POST, reply as JSON or an SSE stream) · every message is JSON-RPC 2.0 · the old HTTP+SSE transport is deprecated
+  - The 2026-07-28 spec made MCP **stateless**: no `initialize` handshake or session; every request carries its protocol version and capabilities, and servers implement `server/discover` (older tutorials still show the handshake)
+  - MCP vs function calling: function calling is how the model asks for a tool; MCP is how tools are packaged, discovered and served
 - [ ] Code: an **MCP server** with a `search_docs` tool + a `doc://{id}` resource; test it in MCP Inspector; run it over Streamable HTTP
 - [ ] Skim: [MCP security best practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) · [authorization spec intro](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
 - [ ] Say out loud: **"Explain MCP host / client / server and tools / resources"** (asked at Mastercard) · *MCP vs function calling? stdio vs HTTP? How is a remote server secured?*
 
-**LLD: Drill 11 (File system with wildcards)**: Composite pattern + `fnmatch` (Uber asked this in 3 reports)
+- [ ] **LLD: Drill 11 (File system with wildcards)**: Composite pattern + `fnmatch` (Uber asked this in 3 reports)
 
 **HLD: Design #5 (Food delivery + live tracking)**
 - [ ] Learn: geohash / quad-tree, WebSockets for tracking, Saga for order ↔ payment
@@ -651,7 +700,7 @@ Notes on this section:
 - [ ] Code: FastAPI `/ask` with timeout + retries with backoff + 20 concurrent requests
 - [ ] Say out loud: *Your LLM bill doubled: what do you do? Prompt vs semantic caching? How do you cut latency? What happens if you call a sync SDK inside `async def`?*
 
-**LLD: Drill 12 (Task scheduler with worker threads)**: heap + `Condition` + `queue.Queue` + retry backoff
+- [ ] **LLD: Drill 12 (Task scheduler with worker threads)**: heap + `Condition` + `queue.Queue` + retry backoff
 
 **HLD: Design #6 (Flash sale)**: do it as a **peer mock first**, then read [Shopify inventory reservations](https://www.hellointerview.com/learn/system-design/in-the-wild/shopify-inventory-reservations)
 - [ ] Learn: atomic stock decrement, reservations with expiry, hot keys, waiting rooms
@@ -681,12 +730,17 @@ Notes on this section:
 - [ ] 2 **timed mixed sets** (2 unseen mediums in 50 min, tags hidden)
 
 **AI: Production 2 (LLM gateway machine coding, tracing, Docker)**
-- [ ] Watch: [LLM Gateway masterclass, AI with Thiru (Tamil)](https://www.youtube.com/watch?v=m5wZ17QSNGk) · Read: [Fowler: circuit breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
+- [ ] Learn: what an LLM gateway does · Read: [Fowler: circuit breaker](https://martinfowler.com/bliki/CircuitBreaker.html)
+  - One API in front of many providers and models: routing, and fallback when a provider fails or is slow
+  - Per-app / per-user rate limits (token bucket), quotas and budgets · counting tokens and cost per request
+  - Timeouts · retries with exponential backoff + jitter · circuit breaker (closed → open → half-open)
+  - Caching (exact and semantic) · logging and tracing · PII redaction · API key management
+  - Streaming responses through the gateway (SSE)
 - [ ] Code (**75-min timer, like a real round**): an in-memory LLM gateway with token bucket + health tracking + circuit breaker + fallback router + `asyncio.Lock` + pytest
 - [ ] Code: Langfuse tracing on your RAG · Dockerfile + `/health`
 - [ ] **AI design #4:** "Design an LLM gateway for 20 internal apps"
 
-**LLD: Drill 13 = the LLM gateway above** (it counts as your LLD drill this week)
+- [ ] **LLD: Drill 13 = the LLM gateway above** (it counts as your LLD drill this week)
 
 **HLD: Design #7 (Payments + ledger)**
 - [ ] Learn: double-entry ledger, reconciliation, webhooks, exactly-once effect
@@ -715,18 +769,23 @@ Notes on this section:
 - [ ] 2 timed mixed sets
 
 **AI: Fine-tuning + serving (concept level only)**
-- [ ] Watch: [LoRA explained, Adi Explains (Tamil)](https://www.youtube.com/watch?v=OF13XRw_ATQ) · [vLLM, AI with Thiru (Tamil)](https://www.youtube.com/watch?v=CFDGH72_Dnc)
+- [ ] Learn: fine-tuning (LoRA) and model serving (vLLM), concept level
+  - Full fine-tuning vs PEFT · LoRA: freeze W and learn a low-rank A·B (rank r), so new params = r × (d_in + d_out) per matrix
+  - QLoRA: base model in 4-bit + LoRA adapters · memory maths: params × bytes (fp16 = 2 bytes, so 7B ≈ 14 GB)
+  - SFT (learn from examples) vs DPO (learn from a preferred vs a rejected answer)
+  - Serving: prefill vs decode · KV cache · vLLM's PagedAttention (KV cache stored in pages) + continuous batching = higher throughput
+  - Metrics: time to first token, tokens per second, throughput vs latency
 - [ ] Read: [OpenAI: when to fine-tune](https://developers.openai.com/api/docs/guides/model-optimization) · [HF: KV caching](https://huggingface.co/blog/not-lain/kv-caching)
 - [ ] Code: LoRA parameter maths + quantization memory maths
 - [ ] Say out loud: **"RAG vs fine-tuning vs prompting?"** · *LoRA? SFT vs DPO? KV cache? How would you host a 7B model for 1000 users?*
 - [ ] **Final AI mock:** 3 × 25-min recorded designs (RAG over docs, support agent, LLM gateway) + the formula sheet from memory
 
-**LLD: Drill 14 (Circuit breaker)**: states CLOSED / OPEN / HALF_OPEN; plug it into your gateway
+- [ ] **LLD: Drill 14 (Circuit breaker)**: states CLOSED / OPEN / HALF_OPEN; plug it into your gateway
 
-**HLD: Design #8 (Chat, WhatsApp)**: compare with [Hello Interview: WhatsApp](https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp)
+- [ ] **HLD: Design #8 (Chat, WhatsApp)**: compare with [Hello Interview: WhatsApp](https://www.hellointerview.com/learn/system-design/problem-breakdowns/whatsapp)
 
 **Project**
-- [ ] **TypeScript (FDE roles: 52% of postings mention it):** watch [TypeScript crash course, JVL code (Tamil)](https://www.youtube.com/watch?v=jrFZkfDmq2I) and rewrite your MCP server in TypeScript (or build a tiny Next.js chat page for the agent)
+- [ ] **TypeScript (FDE roles: 52% of postings mention it):** learn the basics (types vs interfaces, union types, generics, `async`/`await` + Promises, `tsconfig.json`, running with Node) and rewrite your MCP server in TypeScript (or build a tiny Next.js chat page for the agent)
 - [ ] **Build 2 complete:** README + 2-min demo video · Blog post #2 (agent + gateway)
 
 **Interview skills**
@@ -753,7 +812,7 @@ Notes on this section:
 **LLD:**
 - [ ] Redo Splitwise or BookMyShow from blank in 90 min, no notes. Target: done with 15 min spare
 
-**HLD: Design #9 (News feed)**: fan-out on write vs read. Compare with [Hello Interview: news feed](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed)
+- [ ] **HLD: Design #9 (News feed)**: fan-out on write vs read. Compare with [Hello Interview: news feed](https://www.hellointerview.com/learn/system-design/problem-breakdowns/fb-news-feed)
 
 **Interview skills:**
 - [ ] Live loops / onsites · debrief within 24 h of every loop
@@ -779,7 +838,7 @@ Notes on this section:
 **LLD:**
 - [ ] Peer mock on an unseen problem ([Elevator](https://www.hellointerview.com/learn/low-level-design/problem-breakdowns/elevator) or vending machine) with concurrency + extension follow-ups
 
-**HLD: Design #10 (Stock-price alert system, asked to 5 Uber candidates)**: Kafka by symbol, in-memory rule index, keep the DB off the hot path. Compare with [this walkthrough](https://programmingappliedai.substack.com/p/design-a-system-to-notify-users-when)
+- [ ] **HLD: Design #10 (Stock-price alert system, asked to 5 Uber candidates)**: Kafka by symbol, in-memory rule index, keep the DB off the hot path. Compare with [this walkthrough](https://programmingappliedai.substack.com/p/design-a-system-to-notify-users-when)
 
 **Interview skills:**
 - [ ] Live loops · onsite trip if scheduled
@@ -801,7 +860,7 @@ Notes on this section:
   - [ ] rebuild the gateway from blank in 75 min
 - **LLD:**
   - [ ] Redo your weakest drill (usually file system, scheduler or KV store)
-- **HLD: Design #11 (Tagging system across Jira/Confluence, asked in 7 of 13 Atlassian reports):** tag tables + indexes + top-K popular tags. Read [Hello Interview: Top-K](https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k)
+- [ ] **HLD: Design #11 (Tagging system across Jira/Confluence, asked in 7 of 13 Atlassian reports):** tag tables + indexes + top-K popular tags. Read [Hello Interview: Top-K](https://www.hellointerview.com/learn/system-design/problem-breakdowns/top-k)
 - **Interview:**
   - [ ] Live loops / finals
 
@@ -812,7 +871,7 @@ Notes on this section:
   - [ ] 1 AI mock (a different design prompt)
 - **LLD:**
   - [ ] Full mock machine-coding round on an unseen problem (logger or pub-sub queue)
-- **HLD: Design #12 (Distributed cache / KV store):** consistent hashing with virtual nodes, quorum (R + W > N), hot keys. Read [ByteByteGo: KV store](https://bytebytego.com/courses/system-design-interview/design-a-key-value-store) · do it as a 60-min peer mock
+- [ ] **HLD: Design #12 (Distributed cache / KV store):** consistent hashing with virtual nodes, quorum (R + W > N), hot keys. Read [ByteByteGo: KV store](https://bytebytego.com/courses/system-design-interview/design-a-key-value-store) · do it as a 60-min peer mock
 - **Interview:**
   - [ ] Offers? Prepare for negotiation: know the Levels.fyi band for the level, and anchor on competing offers (not your Japan salary)
 
